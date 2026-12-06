@@ -1,5 +1,5 @@
 // Shared header/footer + cart (localStorage). Checkout posts to /api/checkout (Stripe).
-const BRAND = 'BRAND'; // placeholder until JP confirms the name
+const BRAND = 'Faith Unlocked';
 
 const NAV = [
   ['index.html', 'Home'],
@@ -36,6 +36,7 @@ function renderChrome() {
     `<header class="site-header"><div class="wrap">${logo}<nav class="nav">${links}</nav></div></header>`;
   document.querySelector('[data-footer]').outerHTML =
     `<footer class="site-footer"><div class="wrap"><span class="logo">${BRAND}</span>` +
+    `<span>F U to the doubters.</span>` +
     `<span>&copy; ${new Date().getFullYear()} ${BRAND}</span></div></footer>`;
   updateCount();
 }
