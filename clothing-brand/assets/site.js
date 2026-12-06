@@ -1,17 +1,5 @@
-// Shared header/footer + cart (localStorage). No backend yet.
+// Shared header/footer + cart (localStorage). Checkout posts to /api/checkout (Stripe).
 const BRAND = 'BRAND'; // placeholder until JP confirms the name
-
-// PLACEHOLDER catalog: names, prices and photos to be supplied by JP.
-const PRODUCTS = [
-  { id: 'p1', name: 'Product 1', price: 40 },
-  { id: 'p2', name: 'Product 2', price: 40 },
-  { id: 'p3', name: 'Product 3', price: 40 },
-  { id: 'p4', name: 'Product 4', price: 40 },
-  { id: 'p5', name: 'Product 5', price: 40 },
-  { id: 'p6', name: 'Product 6', price: 40 },
-  { id: 'p7', name: 'Product 7', price: 40 },
-  { id: 'p8', name: 'Product 8', price: 40 },
-];
 
 const NAV = [
   ['index.html', 'Home'],
@@ -94,7 +82,24 @@ function renderCart() {
   }
   document.getElementById('subtotal').textContent = money(subtotal);
   document.getElementById('total').textContent = money(subtotal);
-  document.getElementById('checkout').disabled = true; // payment not connected yet
+  document.getElementById('checkout').disabled = !ids.length;
+}
+
+async function checkout(btn) {
+  const note = document.getElementById('checkout-note');
+  btn.disabled = true; note.textContent = 'Redirecting to secure checkout…';
+  try {
+    const res = await fetch('/api/checkout', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: getCart() }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || 'Checkout unavailable');
+    location.href = data.url;
+  } catch (err) {
+    note.textContent = 'Checkout is unavailable right now. Please try again later.';
+    btn.disabled = false;
+  }
 }
 
 function wireCart() {
@@ -107,6 +112,7 @@ function wireCart() {
     setCart(c);
     renderCart();
   });
+  document.getElementById('checkout').addEventListener('click', (e) => checkout(e.target));
   renderCart();
 }
 
@@ -117,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const all = document.getElementById('all-products');
   if (all) renderProducts(all);
   if (document.getElementById('cart-items')) wireCart();
+  if (document.body.dataset.page === 'success') setCart({});
   document.querySelectorAll('form[data-demo]').forEach((f) =>
     f.addEventListener('submit', (e) => {
       e.preventDefault();

@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/catalog.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -26,17 +27,17 @@
     <div class="card">
       <div class="label">01</div>
       <h3>Affiliate Program</h3>
-      <p>Placeholder — commission terms and sign-up details to come.</p>
+      <p>Earn 15% on every sale made through your link or code. Your followers get 10% off.</p>
     </div>
     <div class="card">
       <div class="label">02</div>
       <h3>Photo Submissions</h3>
-      <p>Send us photos wearing the clothes.</p>
+      <p>Send us photos wearing the clothes. The best ones get featured on our site and socials.</p>
     </div>
     <div class="card">
       <div class="label">03</div>
       <h3>Contests</h3>
-      <p>Placeholder — contest rules and prizes to come.</p>
+      <p>Monthly photo contest. 1st place $100, 2nd $50, 3rd $25 in store credit.</p>
     </div>
   </div>
 </section>
@@ -50,6 +51,7 @@
         <label>Name<input required></label>
         <label>Email<input type="email" required></label>
         <label>Social handle<input></label>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input type="checkbox" required> I agree to the <a href="#affiliate-terms"><u>affiliate terms</u></a></label>
         <button class="btn" type="submit">Apply</button>
         <p class="form-note"></p>
       </form>
@@ -61,9 +63,42 @@
         <label>Name<input required></label>
         <label>Email<input type="email" required></label>
         <label>Photo<input type="file" accept="image/*" required></label>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input type="checkbox" required> I agree to the <a href="#contest-rules"><u>contest rules</u></a></label>
         <button class="btn" type="submit">Submit</button>
         <p class="form-note"></p>
       </form>
+    </div>
+  </div>
+</section>
+
+<section class="band-silver">
+  <div class="wrap grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card" id="affiliate-terms">
+      <div class="label">Affiliate Terms</div>
+      <h3>How the program works</h3>
+      <ul class="terms">
+        <li><strong>15% commission</strong> on net sales (excluding tax, shipping and returns) made through your unique link or code.</li>
+        <li><strong>10% off</strong> for anyone who shops with your code.</li>
+        <li><strong>30-day referral window</strong> — you get credit if they buy within 30 days of clicking your link.</li>
+        <li><strong>Paid monthly</strong> once your balance reaches $50. Commissions clear 30 days after the sale, to allow for returns.</li>
+        <li>Always disclose the partnership in your posts (e.g. #ad or #affiliate), as required by the FTC.</li>
+        <li>No buying through your own link, no bidding on our brand name in paid search ads, and no spam.</li>
+        <li>We review every application and may end a partnership that breaks these terms.</li>
+      </ul>
+    </div>
+    <div class="card" id="contest-rules">
+      <div class="label">Contest Rules</div>
+      <h3>Monthly photo contest</h3>
+      <ul class="terms">
+        <li><strong>Prizes:</strong> 1st place $100 store credit + a feature on our site and socials. 2nd place $50 store credit. 3rd place $25 store credit.</li>
+        <li><strong>No purchase necessary</strong> to enter or win.</li>
+        <li>Open to legal residents of the U.S., 18 or older.</li>
+        <li>One entry per person per month. The photo must be yours, and everyone in it must agree to it being shared.</li>
+        <li>By entering, you allow us to repost your photo with credit to you.</li>
+        <li>Winners are picked by our team for style, creativity and photo quality, and are announced within 7 days after the month ends.</li>
+        <li>Winners are notified by email and have 7 days to respond, or an alternate winner is chosen.</li>
+        <li>Void where prohibited.</li>
+      </ul>
     </div>
   </div>
 </section>

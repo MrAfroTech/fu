@@ -185,3 +185,8 @@ section { padding: 72px 0; }
   .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .cart-row { grid-template-columns: 52px 1fr; }
 }
+
+.terms { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+.terms li { font-size: 14px; color: var(--silver-700); padding-left: 16px; position: relative; }
+.terms li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--silver-500); }
+.terms strong { color: var(--ink); }

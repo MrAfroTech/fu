@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/catalog.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
         <div class="line"><span>Shipping</span><span>TBD</span></div>
         <div class="line total"><span>Total</span><span id="total">$0.00</span></div>
         <button class="btn" id="checkout" style="width:100%;margin-top:16px" disabled>Checkout</button>
-        <p class="form-note" style="margin-top:10px">Checkout is disabled until a payment provider is connected.</p>
+        <p class="form-note" id="checkout-note" style="margin-top:10px">Secure payment by Stripe.</p>
       </aside>
     </div>
   </div>
