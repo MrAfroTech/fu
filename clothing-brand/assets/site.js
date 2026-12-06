@@ -124,10 +124,69 @@ document.addEventListener('DOMContentLoaded', () => {
   if (all) renderProducts(all);
   if (document.getElementById('cart-items')) wireCart();
   if (document.body.dataset.page === 'success') setCart({});
-  document.querySelectorAll('form[data-demo]').forEach((f) =>
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      f.querySelector('.form-note').textContent = 'Form not connected yet — submissions are not sent anywhere.';
-    })
-  );
+  document.querySelectorAll('form[data-form]').forEach(wireForm);
 });
+
+// ── Forms → Supabase (salesMastery project, cb_* tables). Insert-only via RLS. ──
+const SB_URL = 'https://smqwemfobrqxnpcooigd.supabase.co';
+const SB_KEY = 'sb_publishable_Bpra65MPbY8NlpuBMKi8xg_yKla-qyw'; // publishable (public) key
+const SB_HEADERS = { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+
+async function sbInsert(table, row) {
+  const res = await fetch(`${SB_URL}/rest/v1/${table}`, { method: 'POST', headers: SB_HEADERS, body: JSON.stringify(row) });
+  if (!res.ok) throw new Error(await res.text());
+}
+
+async function sbUpload(file) {
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${ext}`;
+  const res = await fetch(`${SB_URL}/storage/v1/object/cb-contest-photos/${path}`, {
+    method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': file.type || 'application/octet-stream' }, body: file,
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return path;
+}
+
+const FORM_HANDLERS = {
+  affiliate: (f) => sbInsert('cb_affiliate_applications', {
+    name: f.elements.name.value.trim(), email: f.elements.email.value.trim(),
+    social_handle: f.elements.social_handle.value.trim() || null, agreed_to_terms: f.elements.agreed.checked,
+  }),
+  contest: async (f) => {
+    const file = f.elements.photo.files[0];
+    if (file.size > 10 * 1024 * 1024) throw new Error('too-large');
+    const photo_path = await sbUpload(file);
+    await sbInsert('cb_contest_entries', {
+      name: f.elements.name.value.trim(), email: f.elements.email.value.trim(), photo_path, agreed_to_rules: f.elements.agreed.checked,
+    });
+  },
+  contact: (f) => sbInsert('cb_contact_messages', {
+    name: f.elements.name.value.trim(), email: f.elements.email.value.trim(), message: f.elements.message.value.trim(),
+  }),
+};
+
+const FORM_THANKS = {
+  affiliate: 'Thanks! Your application was received. We\'ll be in touch by email.',
+  contest: 'Thanks! Your photo was submitted for this month\'s contest.',
+  contact: 'Thanks! Your message was sent.',
+};
+
+function wireForm(f) {
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const note = f.querySelector('.form-note');
+    const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; note.textContent = 'Sending…';
+    try {
+      await FORM_HANDLERS[f.dataset.form](f);
+      f.reset();
+      note.textContent = FORM_THANKS[f.dataset.form];
+    } catch (err) {
+      note.textContent = err.message === 'too-large'
+        ? 'That photo is over 10 MB. Please choose a smaller one.'
+        : 'Something went wrong. Please try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}

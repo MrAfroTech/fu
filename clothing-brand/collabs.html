@@ -47,11 +47,11 @@
     <div>
       <div class="label">Affiliate</div>
       <h2 class="sec-head">Apply to be an affiliate</h2>
-      <form class="form" data-demo>
-        <label>Name<input required></label>
-        <label>Email<input type="email" required></label>
-        <label>Social handle<input></label>
-        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input type="checkbox" required> I agree to the <a href="#affiliate-terms"><u>affiliate terms</u></a></label>
+      <form class="form" data-form="affiliate">
+        <label>Name<input name="name" required maxlength="200"></label>
+        <label>Email<input name="email" type="email" required maxlength="320"></label>
+        <label>Social handle<input name="social_handle" maxlength="200"></label>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input name="agreed" type="checkbox" required> I agree to the <a href="#affiliate-terms"><u>affiliate terms</u></a></label>
         <button class="btn" type="submit">Apply</button>
         <p class="form-note"></p>
       </form>
@@ -59,11 +59,11 @@
     <div>
       <div class="label">Photo Contest</div>
       <h2 class="sec-head">Submit your photo</h2>
-      <form class="form" data-demo>
-        <label>Name<input required></label>
-        <label>Email<input type="email" required></label>
-        <label>Photo<input type="file" accept="image/*" required></label>
-        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input type="checkbox" required> I agree to the <a href="#contest-rules"><u>contest rules</u></a></label>
+      <form class="form" data-form="contest">
+        <label>Name<input name="name" required maxlength="200"></label>
+        <label>Email<input name="email" type="email" required maxlength="320"></label>
+        <label>Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" required></label>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500"><input name="agreed" type="checkbox" required> I agree to the <a href="#contest-rules"><u>contest rules</u></a></label>
         <button class="btn" type="submit">Submit</button>
         <p class="form-note"></p>
       </form>
