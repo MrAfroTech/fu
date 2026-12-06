@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart — BRAND</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div data-header></div>
+<section>
+  <div class="wrap">
+    <div class="label">Your Bag</div>
+    <h1 class="display">Cart</h1>
+    <div class="cart-layout" style="margin-top:24px">
+      <div id="cart-items"></div>
+      <aside class="card summary">
+        <div class="label">Order Summary</div>
+        <div class="line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="line"><span>Shipping</span><span>TBD</span></div>
+        <div class="line total"><span>Total</span><span id="total">$0.00</span></div>
+        <button class="btn" id="checkout" style="width:100%;margin-top:16px" disabled>Checkout</button>
+        <p class="form-note" style="margin-top:10px">Checkout is disabled until a payment provider is connected.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<div data-footer></div>
+</body>
+</html>
